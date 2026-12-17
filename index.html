@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magazon.in — Spend less. Smile more.</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Top Utility & Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="nav-belt">
+      <div class="nav-left">
+        <a href="#top" class="brand-logo" id="brandLogo" aria-label="Magazon Home">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
+            <rect width="40" height="40" rx="11" fill="url(#lg)"/>
+            <path d="M15 14v-2a5 5 0 0 1 10 0v2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M9 31V16l11 9 11-9v15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-wordmark"><span class="brand-text">magazon</span><span class="brand-tld">.in</span></div>
+        </a>
+
+        <button class="nav-item location-btn" id="locationBtn" type="button" aria-label="Change delivery location">
+          <svg class="icon-pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <span class="nav-stack">
+            <span class="nav-line-1" id="deliverToGreeting">Deliver to Guest</span>
+            <span class="nav-line-2" id="deliverLocationLabel">Mumbai 400001</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <form class="nav-search" id="searchForm" role="search" autocomplete="off">
+        <label class="sr-only" for="searchCategory">Search category</label>
+        <select class="search-scope" id="searchCategory" aria-label="Search department">
+          <option value="all">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Computers">Computers</option>
+          <option value="Home & Kitchen">Home &amp; Kitchen</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Gaming">Gaming</option>
+          <option value="Books">Books</option>
+          <option value="Sports">Sports &amp; Outdoors</option>
+        </select>
+
+        <div class="search-input-wrap">
+          <label class="sr-only" for="searchInput">Search Magazon</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Magazon for headphones, laptops, coffee makers..."
+            aria-autocomplete="list"
+            aria-controls="searchSuggestions"
+          >
+          <div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div>
+        </div>
+
+        <button class="search-submit" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="nav-right">
+        <button class="nav-item account-btn" id="accountBtn" type="button">
+          <span class="nav-stack">
+            <span class="nav-line-1" id="accountGreeting">Hello, sign in</span>
+            <span class="nav-line-2">Account &amp; Lists ▾</span>
+          </span>
+        </button>
+
+        <button class="nav-item orders-btn" id="ordersBtn" type="button">
+          <span class="nav-stack">
+            <span class="nav-line-1">Returns</span>
+            <span class="nav-line-2">&amp; Orders</span>
+          </span>
+        </button>
+
+        <button class="nav-item wishlist-btn" id="wishlistBtn" type="button" aria-label="Saved items">
+          <span class="nav-stack">
+            <span class="nav-line-1">Saved</span>
+            <span class="nav-line-2">♥ <span id="wishlistCount">0</span></span>
+          </span>
+        </button>
+
+        <button class="nav-item cart-btn" id="cartOpenBtn" type="button" aria-label="Open shopping cart">
+          <div class="cart-icon-wrap">
+            <span class="cart-badge" id="cartCount">0</span>
+            <svg viewBox="0 0 36 28" width="34" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h5l3.6 15h17.2l3.8-10.5H9.5"/>
+              <circle cx="13.5" cy="24" r="2.2" fill="currentColor"/>
+              <circle cx="26.5" cy="24" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="cart-label">Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Secondary Sub-Nav -->
+    <nav class="nav-main" aria-label="Shop departments and quick links">
+      <button class="subnav-all-btn" id="openDrawerBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <span>All</span>
+      </button>
+
+      <div class="subnav-links" id="subnavLinks">
+        <button type="button" class="subnav-link" data-quick="deals">Today's Deals</button>
+        <button type="button" class="subnav-link" data-quick="bestsellers">Best Sellers</button>
+        <button type="button" class="subnav-link" data-cat="Electronics">Electronics</button>
+        <button type="button" class="subnav-link" data-cat="Computers">Computers</button>
+        <button type="button" class="subnav-link" data-cat="Home & Kitchen">Home &amp; Kitchen</button>
+        <button type="button" class="subnav-link" data-cat="Fashion">Fashion</button>
+        <button type="button" class="subnav-link" data-cat="Gaming">Gaming</button>
+        <button type="button" class="subnav-link" data-cat="Books">Books</button>
+        <button type="button" class="subnav-link" data-cat="Sports">Sports</button>
+        <button type="button" class="subnav-link subnav-plus" data-quick="plus">Magazon Plus</button>
+      </div>
+
+      <div class="subnav-promo">
+        <span>Use code <strong>MAGAZON10</strong> for 10% off at checkout</span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero Carousel + Overlapping Category Cards -->
+    <section class="hero-stage" id="heroSection" aria-label="Featured promotions">
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-slides" id="heroSlides">
+          <article class="hero-slide is-active slide-tech">
+            <div class="hero-copy">
+              <span class="hero-kicker">MAGAZON TECH EVENT • UP TO 40% OFF</span>
+              <h1>Next-gen sound, screens &amp; everyday tech</h1>
+              <p>Free next-day delivery with Magazon Plus on thousands of electronics &amp; smart devices.</p>
+              <button type="button" class="hero-cta" data-filter-cat="Electronics">Shop Electronics Deals</button>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-glow"></div>
+              <img
+                class="hero-photo"
+                src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=1000&q=80"
+                alt="Modern tech desk setup"
+              >
+            </div>
+          </article>
+
+          <article class="hero-slide slide-home">
+            <div class="hero-copy">
+              <span class="hero-kicker">HOME &amp; KITCHEN REFRESH</span>
+              <h1>Brew, cook &amp; cozy up for less</h1>
+              <p>Explore barista-grade espresso gear, air fryers, and minimalist desk lighting.</p>
+              <button type="button" class="hero-cta" data-filter-cat="Home & Kitchen">Explore Home &amp; Kitchen</button>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <img
+                class="hero-photo"
+                src="https://images.unsplash.com/photo-1560185127-1902ccdc5094?auto=format&fit=crop&w=1000&q=80"
+                alt="Modern cozy kitchen countertop"
+              >
+            </div>
+          </article>
+
+          <article class="hero-slide slide-gaming">
+            <div class="hero-copy">
+              <span class="hero-kicker">GAMING ARENA • PRO GEAR</span>
+              <h1>Upgrade your battlestation today</h1>
+              <p>Mechanical keyboards, ultra-light wireless mice, and 165Hz curved displays.</p>
+              <button type="button" class="hero-cta" data-filter-cat="Gaming">Shop Gaming Setup</button>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <img
+                class="hero-photo"
+                src="https://images.unsplash.com/photo-1775410631936-7de96322df0b?auto=format&fit=crop&w=1000&q=80"
+                alt="RGB gaming battlestation setup"
+              >
+            </div>
+          </article>
+        </div>
+
+        <button class="carousel-arrow prev" id="heroPrev" type="button" aria-label="Previous slide">‹</button>
+        <button class="carousel-arrow next" id="heroNext" type="button" aria-label="Next slide">›</button>
+        <div class="carousel-dots" id="heroDots" role="tablist" aria-label="Hero slides">
+          <button type="button" class="dot is-active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <!-- Amazon-style 4-card Bento Grid overlapping Hero -->
+      <div class="bento-grid container">
+        <article class="bento-card">
+          <h2>Top picks in Electronics</h2>
+          <div class="bento-quad">
+            <button type="button" class="bento-tile" data-filter-cat="Electronics">
+              <img class="bento-thumb" src="images/headphones.jpg" alt="Wireless headphones" loading="lazy">
+              <span>Headphones</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Electronics">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=400&q=80" alt="Smartwatches" loading="lazy">
+              <span>Smartwatches</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Computers">
+              <img class="bento-thumb" src="images/laptop.jpg" alt="Laptops" loading="lazy">
+              <span>Laptops</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Electronics">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=400&q=80" alt="Bluetooth speakers" loading="lazy">
+              <span>Speakers</span>
+            </button>
+          </div>
+          <button type="button" class="bento-link" data-filter-cat="Electronics">See all tech deals</button>
+        </article>
+
+        <article class="bento-card">
+          <h2>Refresh your Home &amp; Kitchen</h2>
+          <div class="bento-quad">
+            <button type="button" class="bento-tile" data-filter-cat="Home & Kitchen">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1583165278997-0250ea5d72e2?auto=format&fit=crop&w=400&q=80" alt="Espresso machines" loading="lazy">
+              <span>Espresso</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Home & Kitchen">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1774074645537-f72f70d40d12?auto=format&fit=crop&w=400&q=80" alt="Air fryers" loading="lazy">
+              <span>Air Fryers</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Home & Kitchen">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1519219788971-8d9797e0928e?auto=format&fit=crop&w=400&q=80" alt="Desk lamps" loading="lazy">
+              <span>Desk Lamps</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Sports">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1625708458528-802ec79b1ed8?auto=format&fit=crop&w=400&q=80" alt="Insulated bottles" loading="lazy">
+              <span>Hydration</span>
+            </button>
+          </div>
+          <button type="button" class="bento-link" data-filter-cat="Home & Kitchen">Shop Home &amp; Kitchen</button>
+        </article>
+
+        <article class="bento-card">
+          <h2>Level up your Gaming setup</h2>
+          <div class="bento-quad">
+            <button type="button" class="bento-tile" data-filter-cat="Gaming">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=400&q=80" alt="Mechanical keyboards" loading="lazy">
+              <span>Keyboards</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Gaming">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1771444700533-ff7aa34d29fe?auto=format&fit=crop&w=400&q=80" alt="Pro gaming mice" loading="lazy">
+              <span>Pro Mice</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Gaming">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1626218174358-7769486c4b79?auto=format&fit=crop&w=400&q=80" alt="Gaming monitors" loading="lazy">
+              <span>Monitors</span>
+            </button>
+            <button type="button" class="bento-tile" data-filter-cat="Computers">
+              <img class="bento-thumb" src="https://images.unsplash.com/photo-1760376789487-994070337c76?auto=format&fit=crop&w=400&q=80" alt="USB-C hubs" loading="lazy">
+              <span>USB-C Hubs</span>
+            </button>
+          </div>
+          <button type="button" class="bento-link" data-filter-cat="Gaming">Explore Gaming</button>
+        </article>
+
+        <article class="bento-card bento-signin-card">
+          <div class="signin-box">
+            <h2 id="bentoAccountTitle">Sign in for the best experience</h2>
+            <p id="bentoAccountCopy">Track orders, save wishlists, and unlock Magazon Plus one-day delivery.</p>
+            <button type="button" class="btn btn-gold btn-full" id="bentoAccountBtn">Sign in securely</button>
+          </div>
+          <div class="bento-promo-strip">
+            <span class="plus-pill">magazon <strong>plus</strong></span>
+            <span>Try 30 days free — fast delivery &amp; exclusive deals</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Today's Lightning Deals Strip -->
+    <section class="deals-section container" aria-label="Today's Deals">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Today's Lightning Deals</h2>
+          <span class="deal-timer-pill" id="dealCountdown">Ends in 05:42:18</span>
+        </div>
+        <button type="button" class="text-action-btn" id="seeAllDealsBtn">See all deals</button>
+      </div>
+      <div class="deals-carousel" id="dealsStrip"></div>
+    </section>
+
+    <!-- Main Filterable Marketplace Catalog -->
+    <section class="catalog-section container" id="catalogSection" aria-label="Product catalog">
+      <!-- Active Filter Bar / Results Header -->
+      <div class="results-bar">
+        <div class="results-summary" id="resultsSummary">
+          Showing <strong>0</strong> results
+        </div>
+        <div class="results-controls">
+          <button type="button" class="mobile-filter-btn" id="mobileFilterToggle">Filters</button>
+          <label class="sort-label" for="sortSelect">Sort by:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Avg. Customer Review</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="active-chips" id="activeFilterChips"></div>
+
+      <div class="catalog-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar" id="filtersSidebar" aria-label="Product filters">
+          <div class="filters-mobile-head">
+            <h3>Filters</h3>
+            <button type="button" class="icon-close-btn" id="closeMobileFilters" aria-label="Close filters">✕</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>Department</h3>
+            <ul class="filter-list" id="departmentFilters">
+              <li><button type="button" class="filter-opt is-active" data-cat="all">All Departments</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Electronics">Electronics</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Computers">Computers &amp; Accessories</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Home & Kitchen">Home &amp; Kitchen</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Fashion">Fashion &amp; Apparel</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Gaming">Gaming</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Books">Books</button></li>
+              <li><button type="button" class="filter-opt" data-cat="Sports">Sports &amp; Outdoors</button></li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3>Magazon Plus</h3>
+            <label class="checkbox-filter">
+              <input type="checkbox" id="filterPlusOnly">
+              <span><strong class="plus-inline">✓plus</strong> Free Next-Day Delivery</span>
+            </label>
+            <label class="checkbox-filter">
+              <input type="checkbox" id="filterDealsOnly">
+              <span>Today's Deals &amp; Discounts</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Customer Review</h3>
+            <ul class="filter-list" id="ratingFilters">
+              <li><button type="button" class="filter-opt is-active" data-rating="0">All Ratings</button></li>
+              <li><button type="button" class="filter-opt" data-rating="4.5">★★★★☆ 4.5 &amp; Up</button></li>
+              <li><button type="button" class="filter-opt" data-rating="4">★★★★☆ 4.0 &amp; Up</button></li>
+              <li><button type="button" class="filter-opt" data-rating="3">★★★☆☆ 3.0 &amp; Up</button></li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3>Price</h3>
+            <ul class="filter-list" id="priceFilters">
+              <li><button type="button" class="filter-opt is-active" data-price="all">Any Price</button></li>
+              <li><button type="button" class="filter-opt" data-price="0-2500">Under ₹2,500</button></li>
+              <li><button type="button" class="filter-opt" data-price="2500-5000">₹2,500 to ₹5,000</button></li>
+              <li><button type="button" class="filter-opt" data-price="5000-15000">₹5,000 to ₹15,000</button></li>
+              <li><button type="button" class="filter-opt" data-price="15000-99999999">₹15,000 &amp; Above</button></li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-full" id="resetFiltersBtn">Clear all filters</button>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="product-grid-wrap">
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">🔍</div>
+            <h3>No products match your filters</h3>
+            <p>Try clearing some filters or searching for another item.</p>
+            <button type="button" class="btn btn-gold" id="emptyResetBtn">Reset all filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recently Viewed Strip -->
+    <section class="recent-section container" id="recentSection" hidden aria-label="Recently viewed products">
+      <div class="section-header">
+        <h2>Inspired by your browsing history</h2>
+        <button type="button" class="text-action-btn" id="clearHistoryBtn">Clear history</button>
+      </div>
+      <div class="deals-carousel" id="recentStrip"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <a href="#top" class="back-to-top">Back to top</a>
+    <div class="footer-links-grid container">
+      <div>
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="#catalogSection">About Magazon</a></li>
+          <li><a href="#catalogSection">Careers</a></li>
+          <li><a href="#catalogSection">Magazon Science</a></li>
+          <li><a href="#catalogSection">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Make Money with Us</h4>
+        <ul>
+          <li><a href="#catalogSection">Sell on Magazon</a></li>
+          <li><a href="#catalogSection">Supply to Magazon</a></li>
+          <li><a href="#catalogSection">Become an Affiliate</a></li>
+          <li><a href="#catalogSection">Advertise Your Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Magazon Payment Products</h4>
+        <ul>
+          <li><a href="#catalogSection">Magazon Rewards Card</a></li>
+          <li><a href="#catalogSection">Shop with Points</a></li>
+          <li><a href="#catalogSection">Reload Your Balance</a></li>
+          <li><a href="#catalogSection">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Let Us Help You</h4>
+        <ul>
+          <li><button type="button" class="footer-btn-link" id="footerAccountLink">Your Account</button></li>
+          <li><button type="button" class="footer-btn-link" id="footerOrdersLink">Your Orders</button></li>
+          <li><button type="button" class="footer-btn-link" id="footerWishlistLink">Saved Lists</button></li>
+          <li><button type="button" class="footer-btn-link" id="footerCartLink">Shopping Cart</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="brand-wordmark small">
+        <span class="brand-text">magazon</span><span class="brand-tld">.in</span>
+      </div>
+      <p>© 2026 Magazon.in, Inc. or its affiliates. Built as an interactive storefront experience.</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Slide-over "All Departments" Drawer -->
+  <aside class="side-drawer left-drawer" id="deptDrawer" aria-label="Departments menu" hidden>
+    <div class="drawer-header dark">
+      <span>👤 Hello, <strong id="drawerUserLabel">Sign in</strong></span>
+      <button type="button" class="icon-close-btn light" data-close="deptDrawer" aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Trending</h4>
+        <button type="button" class="drawer-item" data-drawer-quick="bestsellers">Best Sellers</button>
+        <button type="button" class="drawer-item" data-drawer-quick="deals">Today's Deals</button>
+        <button type="button" class="drawer-item" data-drawer-quick="plus">Magazon Plus</button>
+      </div>
+      <div class="drawer-section">
+        <h4>Shop By Department</h4>
+        <button type="button" class="drawer-item" data-drawer-cat="Electronics">Electronics</button>
+        <button type="button" class="drawer-item" data-drawer-cat="Computers">Computers &amp; Accessories</button>
+        <button type="button" class="drawer-item" data-drawer-cat="Home & Kitchen">Home &amp; Kitchen</button>
+        <button type="button" class="drawer-item" data-drawer-cat="Fashion">Fashion &amp; Apparel</button>
+        <button type="button" class="drawer-item" data-drawer-cat="Gaming">Gaming</button>
+        <button type="button" class="drawer-item" data-drawer-cat="Books">Books</button>
+        <button type="button" class="drawer-item" data-drawer-cat="Sports">Sports &amp; Outdoors</button>
+      </div>
+      <div class="drawer-section">
+        <h4>Programs &amp; Account</h4>
+        <button type="button" class="drawer-item" id="drawerAccountBtn">Your Account</button>
+        <button type="button" class="drawer-item" id="drawerOrdersBtn">Returns &amp; Orders</button>
+        <button type="button" class="drawer-item" id="drawerWishlistBtn">Your Saved List</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <aside class="side-drawer right-drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button type="button" class="icon-close-btn" data-close="cartDrawer" aria-label="Close cart">✕</button>
+    </div>
+    <div class="shipping-progress" id="shippingProgress"></div>
+    <div class="cart-items-body" id="cartItemsBody"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try MAGAZON10)" aria-label="Promo code">
+        <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="promo-feedback" id="promoFeedback"></div>
+      <div class="cart-totals" id="cartTotals"></div>
+      <button type="button" class="btn btn-gold btn-full" id="proceedCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" hidden>
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close="productModal" aria-label="Close product details">✕</button>
+      <div class="pdp-grid" id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-card modal-md">
+      <button type="button" class="modal-close" data-close="checkoutModal" aria-label="Close checkout">✕</button>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- Location Modal -->
+  <div class="modal" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="locationTitle">Choose your location</h3>
+        <button type="button" class="icon-close-btn" data-close="locationModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Delivery options and speeds may vary for different locations.</p>
+        <div class="preset-locations">
+          <button type="button" class="preset-loc" data-loc="Mumbai 400001">Mumbai 400001</button>
+          <button type="button" class="preset-loc" data-loc="New Delhi 110001">New Delhi 110001</button>
+          <button type="button" class="preset-loc" data-loc="Bengaluru 560001">Bengaluru 560001</button>
+          <button type="button" class="preset-loc" data-loc="Hyderabad 500001">Hyderabad 500001</button>
+        </div>
+        <form id="customLocationForm" class="inline-form">
+          <input type="text" id="customLocationInput" placeholder="Enter city or PIN code" required maxlength="36">
+          <button type="submit" class="btn btn-gold">Apply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="accountModalTitle">Magazon Account</h3>
+        <button type="button" class="icon-close-btn" data-close="accountModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Orders & Wishlist Modal -->
+  <div class="modal" id="listModal" role="dialog" aria-modal="true" aria-labelledby="listModalTitle" hidden>
+    <div class="modal-card modal-md">
+      <div class="modal-head">
+        <h3 id="listModalTitle">Your Orders</h3>
+        <button type="button" class="icon-close-btn" data-close="listModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="listModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
